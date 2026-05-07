@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-linen: #F2EFE9;
+  --color-bg-bone: #FAF9F6;
+  --color-text-walnut: #2D2926;
+  --color-accent-sage: #829460;
+  --color-accent-sage-dark: #6a794e;
+  --color-accent-terra: #A67B5B;
+  
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body {
+  background-color: var(--color-bg-linen);
+  color: var(--color-text-walnut);
+  font-family: var(--font-sans);
+}
