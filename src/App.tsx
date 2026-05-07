@@ -1,9 +1,116 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext, createContext } from 'react';
 import { 
   Menu, X, BookOpen, GraduationCap, School, MapPin, 
-  Clock, Users, Send, CheckCircle, FileText, PenTool, BrainCircuit 
+  Clock, Users, Send, CheckCircle, FileText, PenTool, BrainCircuit,
+  ArrowRight, LogIn
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+
+const FormContext = createContext({
+  openParent: () => {},
+  openTeacher: () => {},
+});
+
+const ParentFormModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => (
+  <AnimatePresence>
+    {isOpen && (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-text-walnut/60 backdrop-blur-sm">
+        <motion.div
+           initial={{ opacity: 0, scale: 0.95, y: 10 }}
+           animate={{ opacity: 1, scale: 1, y: 0 }}
+           exit={{ opacity: 0, scale: 0.95, y: 10 }}
+           className="bg-bg-bone w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        >
+          <div className="flex justify-between items-center p-6 border-b border-bg-linen/50 shrink-0">
+            <div>
+              <h3 className="font-serif text-2xl text-text-walnut">Parent Registration</h3>
+              <p className="text-sm text-text-walnut/60 mt-1">Find the perfect tutor for your child.</p>
+            </div>
+            <button onClick={onClose} className="p-2 text-text-walnut/50 hover:text-text-walnut hover:bg-bg-linen rounded-full transition-colors self-start">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="p-6 overflow-y-auto">
+            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert('Registration Sent!'); onClose(); }}>
+              <div>
+                <label className="block text-sm font-medium text-text-walnut/80 mb-1.5">Full Name</label>
+                <input required type="text" placeholder="Enter your name" className="w-full px-4 py-3 rounded-xl border border-text-walnut/10 bg-white focus:outline-none focus:ring-2 focus:ring-accent-sage/50" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-text-walnut/80 mb-1.5">Phone Number</label>
+                <input required type="tel" placeholder="98XXXXXXXX" className="w-full px-4 py-3 rounded-xl border border-text-walnut/10 bg-white focus:outline-none focus:ring-2 focus:ring-accent-sage/50" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-text-walnut/80 mb-1.5">Select Grade</label>
+                <select className="w-full px-4 py-3 rounded-xl border border-text-walnut/10 bg-white focus:outline-none focus:ring-2 focus:ring-accent-sage/50 text-text-walnut">
+                  <option>Grade 1-5</option>
+                  <option>Grade 6-10</option>
+                  <option>Class 11/12</option>
+                  <option>Bachelor</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-text-walnut/80 mb-1.5">Preferred Teacher</label>
+                <div className="flex gap-4 p-2">
+                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" className="text-accent-sage focus:ring-accent-sage" /> Male</label>
+                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" className="text-accent-sage focus:ring-accent-sage" /> Female</label>
+                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" defaultChecked className="text-accent-sage focus:ring-accent-sage" /> Any</label>
+                </div>
+              </div>
+              <button type="submit" className="w-full bg-accent-sage hover:bg-accent-sage-dark text-white py-4 rounded-xl font-medium transition-colors flex items-center justify-center gap-2 mt-4">
+                Submit Registration <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        </motion.div>
+      </div>
+    )}
+  </AnimatePresence>
+);
+
+const TeacherLoginModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => (
+  <AnimatePresence>
+    {isOpen && (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-text-walnut/60 backdrop-blur-sm">
+        <motion.div
+           initial={{ opacity: 0, scale: 0.95, y: 10 }}
+           animate={{ opacity: 1, scale: 1, y: 0 }}
+           exit={{ opacity: 0, scale: 0.95, y: 10 }}
+           className="bg-bg-bone w-full max-w-md rounded-3xl shadow-2xl overflow-hidden"
+        >
+          <div className="flex justify-between items-center p-6 border-b border-bg-linen/50">
+            <div>
+              <h3 className="font-serif text-2xl text-text-walnut">Teacher Login</h3>
+              <p className="text-sm text-text-walnut/60 mt-1">Access your tutoring dashboard.</p>
+            </div>
+            <button onClick={onClose} className="p-2 text-text-walnut/50 hover:text-text-walnut hover:bg-bg-linen rounded-full transition-colors self-start">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="p-6">
+            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert('Login Sent!'); onClose(); }}>
+              <div>
+                <label className="block text-sm font-medium text-text-walnut/80 mb-1.5">Email Address</label>
+                <input required type="email" placeholder="teacher@homeinstitute.com" className="w-full px-4 py-3 rounded-xl border border-text-walnut/10 bg-white focus:outline-none focus:ring-2 focus:ring-accent-sage/50" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-text-walnut/80 mb-1.5">Password</label>
+                <input required type="password" placeholder="••••••••" className="w-full px-4 py-3 rounded-xl border border-text-walnut/10 bg-white focus:outline-none focus:ring-2 focus:ring-accent-sage/50" />
+              </div>
+              <div className="flex justify-between items-center py-2 text-sm">
+                <a href="#" className="text-text-walnut/70 hover:text-accent-terra transition-colors">Forgot Password?</a>
+                <a href="#" className="text-accent-sage font-medium hover:text-accent-sage-dark transition-colors">Create Account</a>
+              </div>
+              <button type="submit" className="w-full bg-accent-sage hover:bg-accent-sage-dark text-white py-4 rounded-xl font-medium transition-colors flex items-center justify-center gap-2">
+                Login <LogIn className="w-4 h-4 ml-1" />
+              </button>
+            </form>
+          </div>
+        </motion.div>
+      </div>
+    )}
+  </AnimatePresence>
+);
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,7 +135,7 @@ const Navbar = () => {
               {item}
             </a>
           ))}
-          <button className="bg-accent-sage text-white px-6 py-2.5 rounded-full font-medium hover:bg-accent-sage-dark transition-colors text-sm shadow-sm">
+          <button onClick={() => useContext(FormContext).openParent()} className="bg-accent-sage text-white px-6 py-2.5 rounded-full font-medium hover:bg-accent-sage-dark transition-colors text-sm shadow-sm">
             Find a Tutor
           </button>
         </div>
@@ -47,11 +154,11 @@ const Navbar = () => {
             className="absolute top-full left-0 w-full bg-bg-bone shadow-lg border-t border-bg-linen md:hidden flex flex-col p-6 space-y-4"
           >
             {['Home', 'About Us', 'Services', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-text-walnut/90 font-medium text-lg hover:text-accent-terra">
+              <a key={item} onClick={() => setIsOpen(false)} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-text-walnut/90 font-medium text-lg hover:text-accent-terra">
                 {item}
               </a>
             ))}
-            <button className="bg-accent-sage text-white px-6 py-3 rounded-full font-medium mt-4 w-full text-center">
+            <button onClick={() => { setIsOpen(false); useContext(FormContext).openParent(); }} className="bg-accent-sage text-white px-6 py-3 rounded-full font-medium mt-4 w-full text-center">
               Find a Tutor
             </button>
           </motion.div>
@@ -62,6 +169,7 @@ const Navbar = () => {
 };
 
 const Hero = () => {
+  const { openParent, openTeacher } = useContext(FormContext);
   return (
     <section id="home" className="relative overflow-hidden w-full min-h-[95vh] flex items-center bg-bg-linen pt-20">
       <div className="absolute top-0 right-0 w-full md:w-[60%] h-full bg-accent-sage z-0 transform origin-bottom-right md:-skew-x-12 md:translate-x-48 opacity-90 md:opacity-100" />
@@ -84,11 +192,11 @@ const Hero = () => {
             Connecting passionate educators with eager learners. We bring quality, tailored education to the comfort of your home.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="bg-accent-sage text-white px-8 py-4 rounded-full font-medium hover:bg-accent-sage-dark transition-all shadow-lg hover:shadow-xl text-center">
+            <button onClick={openParent} className="bg-accent-sage text-white px-8 py-4 rounded-full font-medium hover:bg-accent-sage-dark transition-all shadow-lg hover:shadow-xl text-center">
               Find a Tutor
             </button>
-            <button className="bg-transparent border-2 border-text-walnut text-text-walnut px-8 py-4 rounded-full font-medium hover:bg-text-walnut hover:text-white transition-all text-center">
-              Partner With Us
+            <button onClick={openTeacher} className="bg-transparent border-2 border-text-walnut text-text-walnut px-8 py-4 rounded-full font-medium hover:bg-text-walnut hover:text-white transition-all text-center">
+              Become a Tutor
             </button>
           </div>
         </motion.div>
@@ -112,6 +220,7 @@ const Hero = () => {
 };
 
 const InquiryCards = () => {
+  const { openParent, openTeacher } = useContext(FormContext);
   return (
     <section className="py-20 md:py-10 bg-bg-linen px-6">
       <div className="container mx-auto max-w-6xl">
@@ -134,8 +243,15 @@ const InquiryCards = () => {
               </div>
               <h3 className="text-2xl font-serif mb-4 text-text-walnut">{item.title}</h3>
               <p className="text-text-walnut/70 mb-10 flex-grow leading-relaxed">{item.desc}</p>
-              <button className="w-full bg-accent-sage text-white py-3.5 rounded-full font-medium hover:bg-accent-sage-dark transition-colors">
-                Learn More
+              <button 
+                onClick={() => {
+                  if (item.title === 'For Parents') openParent();
+                  else if (item.title === 'For Teachers') openTeacher();
+                  else window.location.href = '#contact';
+                }}
+                className="w-full bg-accent-sage text-white py-3.5 rounded-full font-medium hover:bg-accent-sage-dark transition-colors"
+               >
+                {item.title === 'For Schools' ? 'Partner With Us' : 'Learn More'}
               </button>
             </motion.div>
           ))}
@@ -146,6 +262,7 @@ const InquiryCards = () => {
 };
 
 const FeaturedCourses = () => {
+  const { openParent } = useContext(FormContext);
   return (
     <section className="py-32 bg-bg-bone px-6 relative">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-text-walnut/10 to-transparent"></div>
@@ -191,7 +308,7 @@ const FeaturedCourses = () => {
                 </div>
               </div>
               
-              <button className="w-full bg-accent-sage hover:bg-accent-sage-dark text-white py-4 rounded-2xl flex items-center justify-center gap-3 transition-colors font-medium">
+              <button onClick={openParent} className="w-full bg-accent-sage hover:bg-accent-sage-dark text-white py-4 rounded-2xl flex items-center justify-center gap-3 transition-colors font-medium">
                 Apply Now <Send className="w-4 h-4 ml-1" />
               </button>
             </motion.div>
@@ -395,19 +512,29 @@ const MailIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function App() {
+  const [parentModalOpen, setParentModalOpen] = useState(false);
+  const [teacherModalOpen, setTeacherModalOpen] = useState(false);
+
   return (
-    <div className="font-sans text-text-walnut selection:bg-accent-sage selection:text-white scroll-smooth">
-      <Navbar />
-      <main>
-        <Hero />
-        <InquiryCards />
-        <FeaturedCourses />
-        <EducationalServices />
-        <MissionHistory />
-        <Testimonials />
-      </main>
-      <Footer />
-    </div>
+    <FormContext.Provider value={{ 
+      openParent: () => setParentModalOpen(true), 
+      openTeacher: () => setTeacherModalOpen(true) 
+    }}>
+      <div className="font-sans text-text-walnut selection:bg-accent-sage selection:text-white scroll-smooth">
+        <Navbar />
+        <main>
+          <Hero />
+          <InquiryCards />
+          <FeaturedCourses />
+          <EducationalServices />
+          <MissionHistory />
+          <Testimonials />
+        </main>
+        <Footer />
+        <ParentFormModal isOpen={parentModalOpen} onClose={() => setParentModalOpen(false)} />
+        <TeacherLoginModal isOpen={teacherModalOpen} onClose={() => setTeacherModalOpen(false)} />
+      </div>
+    </FormContext.Provider>
   );
 }
 
